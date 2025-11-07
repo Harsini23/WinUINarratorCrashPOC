@@ -1,0 +1,68 @@
+﻿using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Documents;
+using Microsoft.UI.Xaml.Media;
+
+namespace WinUITestCrash.chatUtil
+{
+    public static class ChatConverterUtil
+    {
+        public static UIElement GetChatMsg(string chatMsg)
+        {
+            return GetFormattedMessage(chatMsg, isList: true);
+        }
+
+        public static UIElement GetFormattedMessage(string inputMessage, int fontSize = 14, bool isList = false)
+        {
+            if (string.IsNullOrEmpty(inputMessage))
+            {
+                return new TextBlock();
+            }
+
+            // Create a RichTextBlock for formatted content
+            var rtBlock = new RichTextBlock
+            {
+                FontSize = fontSize,
+                MaxLines = isList ? 1 : -1,
+                TextTrimming = isList ? TextTrimming.CharacterEllipsis : TextTrimming.None,
+                IsTextSelectionEnabled = false
+            };
+
+            // Set foreground color
+            try
+            {
+                // Try to use theme resource first
+                if (Application.Current?.Resources?.TryGetValue("TextFillColorSecondaryBrush", out var brush) == true)
+                {
+                    rtBlock.Foreground = brush as SolidColorBrush;
+                }
+                else
+                {
+                    // Fallback to a gray color
+                    rtBlock.Foreground = new SolidColorBrush(Microsoft.UI.Colors.Gray);
+                }
+            }
+            catch
+            {
+                // Final fallback
+                rtBlock.Foreground = new SolidColorBrush(Microsoft.UI.Colors.Gray);
+            }
+
+            var para = new Paragraph();
+            var run = new Run { Text = inputMessage };
+            para.Inlines.Add(run);
+            
+            // SAFE APPROACH: Either don't add hyperlink at all, or add it with content
+            // Option 1: Don't add hyperlink (safest)
+            // para.Inlines.Add(hyperlink); // Remove this line
+            
+            // Option 2: Add hyperlink with proper content (if you need hyperlinks)
+            var hyperlink = new Hyperlink();
+            hyperlink.Inlines.Add(new Run { Text = " " }); // Always add content
+            para.Inlines.Add(hyperlink);
+
+            rtBlock.Blocks.Add(para);
+            return rtBlock;
+        }
+    }
+}

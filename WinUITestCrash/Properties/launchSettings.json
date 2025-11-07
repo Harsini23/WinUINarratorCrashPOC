@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "WinUITestCrash (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "WinUITestCrash (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

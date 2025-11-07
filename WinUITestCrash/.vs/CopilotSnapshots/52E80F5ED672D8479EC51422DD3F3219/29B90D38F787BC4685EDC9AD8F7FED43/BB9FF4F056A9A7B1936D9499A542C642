@@ -1,0 +1,51 @@
+﻿using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Documents;
+using Microsoft.UI.Xaml.Media;
+
+namespace WinUITestCrash.chatUtil
+{
+    public static class ChatConverterUtil
+    {
+        public static UIElement GetChatMsg(string chatMsg)
+        {
+            return GetFormattedMessage(chatMsg, isList: true);
+        }
+
+        public static UIElement GetFormattedMessage(string inputMessage, int fontSize = 14, bool isList = false)
+        {
+            if (string.IsNullOrEmpty(inputMessage))
+            {
+                return new TextBlock();
+            }
+
+            // Create a RichTextBlock for formatted content
+            var rtBlock = new RichTextBlock
+            {
+                FontSize = fontSize,
+                MaxLines = isList ? 1 : -1,
+                TextTrimming = isList ? TextTrimming.CharacterEllipsis : TextTrimming.None,
+                IsTextSelectionEnabled = false
+            };
+
+            // Set foreground to secondary text color using theme resource
+            if (Application.Current.Resources.TryGetValue("TextFillColorSecondaryBrush", out var brush))
+            {
+                rtBlock.Foreground = brush as SolidColorBrush;
+            }
+
+            var para = new Paragraph();
+            Run run = new Run();
+            run.Text = inputMessage;
+            para.Inlines.Add(run);
+            
+            // Fixed: Add minimal content to hyperlink to prevent crash
+            var hyperlink = new Hyperlink();
+            hyperlink.Inlines.Add(new Run { Text = " " }); // Add minimal content
+            para.Inlines.Add(hyperlink);
+
+            rtBlock.Blocks.Add(para);
+            return rtBlock;
+        }
+    }
+}

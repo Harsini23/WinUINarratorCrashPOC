@@ -1,0 +1,64 @@
+﻿using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Documents;
+using Microsoft.UI.Xaml.Media;
+
+namespace WinUITestCrash.chatUtil
+{
+    public static class ChatConverterUtil
+    {
+        public static UIElement GetChatMsg(string chatMsg)
+        {
+            return GetFormattedMessage(chatMsg, isList: true);
+        }
+
+        public static UIElement GetFormattedMessage(string inputMessage, int fontSize = 14, bool isList = false)
+        {
+            if (string.IsNullOrEmpty(inputMessage))
+            {
+                return new TextBlock();
+            }
+
+            // Create a RichTextBlock for formatted content
+            var rtBlock = new RichTextBlock
+            {
+                FontSize = fontSize,
+                MaxLines = isList ? 1 : -1,
+                TextTrimming = isList ? TextTrimming.CharacterEllipsis : TextTrimming.None,
+                IsTextSelectionEnabled = false
+            };
+
+            // Set foreground color
+            try
+            {
+                // Try to use theme resource first
+                if (Application.Current?.Resources?.TryGetValue("TextFillColorSecondaryBrush", out var brush) == true)
+                {
+                    rtBlock.Foreground = brush as SolidColorBrush;
+                }
+                else
+                {
+                    // Fallback to a gray color
+                    rtBlock.Foreground = new SolidColorBrush(Microsoft.UI.Colors.Gray);
+                }
+            }
+            catch
+            {
+                // Final fallback
+                rtBlock.Foreground = new SolidColorBrush(Microsoft.UI.Colors.Gray);
+            }
+
+            var para = new Paragraph();
+            var run = new Run { Text = inputMessage };
+            para.Inlines.Add(run);
+            
+            // THIS WILL LIKELY CAUSE A CRASH - Empty Hyperlink
+            var hyperlink = new Hyperlink();
+            // DON'T add any content to the hyperlink to reproduce the crash
+            para.Inlines.Add(hyperlink);
+
+            rtBlock.Blocks.Add(para);
+            return rtBlock;
+        }
+    }
+}

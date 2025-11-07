@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="WinUITestCrash.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:WinUITestCrash"
+    xmlns:chatUtil="using:WinUITestCrash.chatUtil"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="WinUITestCrash">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <TextBlock Grid.Row="0" 
+                   Text="Channels" 
+                   FontSize="24" 
+                   FontWeight="SemiBold" 
+                   Margin="20,20,20,10"/>
+        
+        <ListView Grid.Row="1" 
+                  x:Name="ChannelsListView" 
+                  Margin="20,0,20,20"
+                  SelectionMode="Single">
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="local:Channel">
+                    <Grid Margin="0,8">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        
+                        <TextBlock Grid.Row="0" 
+                                   Text="{x:Bind Title}" 
+                                   FontSize="16" 
+                                   FontWeight="SemiBold"/>
+                        
+                        <!-- Last Message as ContentControl -->
+                        <ContentControl
+                            Grid.Row="1"
+                            x:Name="MessageTextBlock"
+                            Margin="0,4,0,0"
+                            MinHeight="18"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Top"
+                            HorizontalContentAlignment="Stretch"
+                            VerticalContentAlignment="Top"
+                            Content="{x:Bind chatUtil:ChatConverterUtil.GetChatMsg(LastMsg), Mode=OneWay}" />
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Window>

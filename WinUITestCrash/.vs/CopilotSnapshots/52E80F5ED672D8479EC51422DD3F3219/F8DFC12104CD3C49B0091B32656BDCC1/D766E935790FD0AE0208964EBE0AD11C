@@ -1,0 +1,56 @@
+﻿using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Documents;
+using Microsoft.UI.Xaml.Media;
+
+namespace WinUITestCrash.chatUtil
+{
+    public static class ChatConverterUtil
+    {
+        public static UIElement GetChatMsg(string chatMsg)
+        {
+            return GetFormattedMessage(chatMsg, isList: true);
+        }
+
+        public static UIElement GetFormattedMessage(string inputMessage, int fontSize = 14, bool isList = false)
+        {
+            if (string.IsNullOrEmpty(inputMessage))
+            {
+                return new TextBlock();
+            }
+
+            // Create a RichTextBlock for formatted content
+            var rtBlock = new RichTextBlock
+            {
+                FontSize = fontSize,
+                Foreground = new SolidColorBrush(Windows.UI.Colors.Gray),
+                MaxLines = isList ? 1 : -1,
+                TextTrimming = isList ? TextTrimming.CharacterEllipsis : TextTrimming.None,
+                IsTextSelectionEnabled = false
+            };
+
+            var para = new Paragraph();
+            Run run = new Run();
+            run.Text = inputMessage;
+            para.Inlines.Add(run);
+            
+            // MULTIPLE EMPTY HYPERLINKS TO FORCE CRASH
+            para.Inlines.Add(new Hyperlink());
+            para.Inlines.Add(new Hyperlink());
+            para.Inlines.Add(new Hyperlink());
+            
+            // EMPTY SPAN TO MAKE IT WORSE
+            para.Inlines.Add(new Span());
+            
+            rtBlock.Blocks.Add(para);
+            
+            // ADD ANOTHER PARAGRAPH WITH MORE EMPTY ELEMENTS
+            var para2 = new Paragraph();
+            para2.Inlines.Add(new Hyperlink());
+            para2.Inlines.Add(new Hyperlink());
+            rtBlock.Blocks.Add(para2);
+            
+            return rtBlock;
+        }
+    }
+}

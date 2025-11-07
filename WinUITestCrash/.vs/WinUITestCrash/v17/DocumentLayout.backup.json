@@ -1,0 +1,69 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\source\\WinUITestCrash\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{E62E1322-EB0B-4454-97E3-24B4372EBACB}|WinUITestCrash.csproj|e:\\source\\winuitestcrash\\chatconverterutil.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E62E1322-EB0B-4454-97E3-24B4372EBACB}|WinUITestCrash.csproj|solutionrelative:chatconverterutil.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E62E1322-EB0B-4454-97E3-24B4372EBACB}|WinUITestCrash.csproj|e:\\source\\winuitestcrash\\winuitestcrash.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{E62E1322-EB0B-4454-97E3-24B4372EBACB}|WinUITestCrash.csproj|solutionrelative:winuitestcrash.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E62E1322-EB0B-4454-97E3-24B4372EBACB}|WinUITestCrash.csproj|e:\\source\\winuitestcrash\\channel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E62E1322-EB0B-4454-97E3-24B4372EBACB}|WinUITestCrash.csproj|solutionrelative:channel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ChatConverterUtil.cs",
+              "DocumentMoniker": "E:\\source\\WinUITestCrash\\ChatConverterUtil.cs",
+              "RelativeDocumentMoniker": "ChatConverterUtil.cs",
+              "ToolTip": "E:\\source\\WinUITestCrash\\ChatConverterUtil.cs",
+              "RelativeToolTip": "ChatConverterUtil.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAewB0AAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-07T05:14:01.11Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Channel.cs",
+              "DocumentMoniker": "E:\\source\\WinUITestCrash\\Channel.cs",
+              "RelativeDocumentMoniker": "Channel.cs",
+              "ToolTip": "E:\\source\\WinUITestCrash\\Channel.cs",
+              "RelativeToolTip": "Channel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-07T05:13:51.07Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "WinUITestCrash.csproj",
+              "DocumentMoniker": "E:\\source\\WinUITestCrash\\WinUITestCrash.csproj",
+              "RelativeDocumentMoniker": "WinUITestCrash.csproj",
+              "ToolTip": "E:\\source\\WinUITestCrash\\WinUITestCrash.csproj",
+              "RelativeToolTip": "WinUITestCrash.csproj",
+              "ViewState": "AgIAABoAAAAAAAAAAAAWwDYAAABPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-11-06T11:53:19.146Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
